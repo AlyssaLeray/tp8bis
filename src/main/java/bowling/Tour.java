@@ -40,7 +40,7 @@ public class Tour {
 			throw new IllegalArgumentException("il y a maximum 10 points dans un tour");
 		}
 		if (boulesLancees > 1) {
-			throw new IllegalArgumentException("on ne peut pas lancer plus d'une boule en même temps");
+			throw new IllegalStateException("on ne peut pas lancer plus d'une boule en même temps");
 		}
 		boulesLancees++;
 		if (boulesLancees == 1) {
@@ -70,11 +70,10 @@ public class Tour {
 	}
 
 	public int bonusPourStrike() {
-		if (estUnStrike()) {
-			return quillesAbattuesLancer1 + suivant.bonusPourSpare();
-		} else {
-			return quillesAbattuesLancer1 + quillesAbattuesLancer2;
+		if (estUnStrike() && suivant != null) {
+			return 10 + suivant.bonusPourSpare();
 		}
+		return quillesAbattuesLancer1 + quillesAbattuesLancer2;
 	}
 
 	public int bonusPourSpare() {
@@ -82,16 +81,13 @@ public class Tour {
 	}
 
 	public int scoreCumule() {
-		int scoreDuTour;
+		int points = quillesAbattuesLancer1 + quillesAbattuesLancer2;
 		if (estUnStrike()) {
-			scoreDuTour = 10 + suivant.bonusPourStrike();
+			points += suivant.bonusPourStrike(); // et non bonusPourSpare()
+		} else if (estUnSpare()) {
+			points += suivant.bonusPourSpare();
 		}
-		if (estUnSpare()) {
-			scoreDuTour = 10 + suivant.bonusPourSpare();
-		} else {
-			scoreDuTour = quillesAbattuesLancer1 + quillesAbattuesLancer2;
-		}
-		return scoreDuTour + suivant.scoreCumule();
+		return points + suivant.scoreCumule();
 	}
 
 	public Tour getSuivant() {

@@ -17,7 +17,7 @@ public class PartieMonoJoueur {
 
 	public boolean enregistreLancer(int nombreDeQuillesAbattues) {
 		if (estTerminee())
-			throw new IllegalArgumentException("La partie est terminée");
+			throw new IllegalStateException("La partie est terminée");
 
 		tourCourant.enregistreLancer(nombreDeQuillesAbattues);
 		if (tourCourant.estTermine()) {

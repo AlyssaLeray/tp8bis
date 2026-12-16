@@ -12,7 +12,7 @@ class GameRunTest {
 	private PartieMonoJoueur partie;
 
 	@BeforeEach
-	void setUp() {
+	public void setUp() {
 		partie = new PartieMonoJoueur();
 	}
 

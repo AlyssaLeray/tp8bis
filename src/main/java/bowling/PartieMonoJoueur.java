@@ -7,9 +7,10 @@ package bowling;
  */
 public class PartieMonoJoueur {
 
-	/**
-	 * Constructeur
-	 */
+	private final Tour premierTour;
+	private Tour tourCourant; 
+	
+	
 	public PartieMonoJoueur() {
 	}
 
